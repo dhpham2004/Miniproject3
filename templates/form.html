@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Project 3: Pay Your Friends</title>
+  <link rel="stylesheet" href="/static/css/styles.css"/>
+  <script src="/static/js/form.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Form</h1>
+  </header>
+
+  <main class="container">
+    <form id="pay-form" class="form-grid" action="/send" method="POST" enctype="multipart/form-data">
+
+      <fieldset>
+        <legend>Sender Details</legend>
+
+        <div class="preview" id="imgPreview"></div>
+
+        <input id="senderImage" name="senderImage" type="file" accept="image/*" required/>
+
+        <div class="row">
+          <div class="field">
+            <label for="senderFirst">First Name:</label>
+            <input id="senderFirst" name="senderFirst" type="text" required/>
+          </div>
+          <div class="field">
+            <label for="senderLast">Last Name:</label>
+            <input id="senderLast" name="senderLast" type="text" required/>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Recipient Details</legend>
+
+        <div class="row">
+          <div class="field">
+            <label for="recipientFirst">First Name:</label>
+            <input id="recipientFirst" name="recipientFirst" type="text" required/>
+          </div>
+          <div class="field">
+            <label for="recipientLast">Last Name:</label>
+            <input id="recipientLast" name="recipientLast" type="text" required/>
+          </div>
+        </div>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" minlength="10" required></textarea>
+
+        <div class="field">
+          <span>Notify Recipient:</span><br/>
+          <label class="inline"><input type="radio" name="notify" value="email"> Email</label>
+          <label class="inline"><input type="radio" name="notify" value="sms"> SMS</label>
+          <label class="inline"><input type="radio" name="notify" value="none"> Do not notify</label>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="recipientEmail">Email:</label>
+            <input id="recipientEmail" name="recipientEmail" type="email"/>
+          </div>
+          <div class="field">
+            <label for="recipientPhone">Phone Number:</label>
+            <input id="recipientPhone" name="recipientPhone" type="tel"/>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="full">
+        <legend>Payment Details</legend>
+
+        <div class="row">
+          <div class="field">
+            <label for="cardType">Card Type:</label>
+            <select id="cardType" name="cardType" required>
+              <option value="">Select</option>
+              <option>Amex</option>
+              <option>Discover</option>
+              <option>Mastercard</option>
+              <option>Visa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cardNumber">Card Number:</label>
+            <input
+              id="cardNumber"
+              name="cardNumber"
+              type="text"
+              inputmode="numeric"
+              placeholder="XXXX-XXXX-XXXX-XXXX"
+              pattern="\d{4}-\d{4}-\d{4}-\d{4}"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="pay-row">
+          <div class="field">
+            <label>Expiration:</label>
+            <div class="exp-group">
+              <input id="expMonth" name="expMonth" type="number" min="1" max="12" placeholder="MM" required/>
+              <span class="slash">/</span>
+              <input id="expYear"  name="expYear"  type="number" min="2025" max="2100" placeholder="YYYY" required/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ccv">CCV:</label>
+            <input id="ccv" name="ccv" type="password" inputmode="numeric" pattern="\d{3,4}" required/>
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount ($):</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" required />
+          </div>
+        </div>
+
+        <label class="inline">
+          <input type="checkbox" id="terms" name="terms" required/>
+          I agree to the Terms and Conditions
+        </label>
+
+        <div class="actions"><button type="submit">Send</button></div>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
